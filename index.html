@@ -339,21 +339,21 @@ pre code { display: block; width: max-content; min-width: 100%; padding: 16px; c
     <section class='section section-grid' id='loaders'>
       <div class='card pad'>
         <div class='card-head'>
-          <div><h2>Loaders</h2><p>These launchers prefer GitHub, save a validated local loader, and fall back to that copy when GitHub cannot be reached.</p></div>
+          <div><h2>Loaders</h2><p>These launchers prefer GitLab, save a validated local loader, and fall back to that copy when GitLab cannot be reached.</p></div>
           <div class='tag'>Luau</div>
         </div>
         <div class='loader-grid'>
           <div class='tile code-box'>
             <div class='copy-row'><b>Main · resilient</b><button class='copy' data-copy='main-code'>Copy</button></div>
             <pre><code id='main-code' class='luau'>local url = &quot;https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/Source.lua&quot;
-local cache = &quot;NA-split/Source.lua&quot;
+local cache = &quot;NA-split-gitlab/Source.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
 
 if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
     chunk, compileError = loadstring(source)
     if chunk and type(writefile) == &quot;function&quot; then
-        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split&quot;) end
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
         pcall(writefile, cache, source)
     end
 end
@@ -371,14 +371,14 @@ chunk()</code></pre>
           <div class='tile code-box'>
             <div class='copy-row'><b>Testing · resilient</b><button class='copy' data-copy='test-code'>Copy</button></div>
             <pre><code id='test-code' class='luau'>local url = &quot;https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/NA%20testing.lua&quot;
-local cache = &quot;NA-split/NA testing.lua&quot;
+local cache = &quot;NA-split-gitlab/NA testing.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
 
 if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
     chunk, compileError = loadstring(source)
     if chunk and type(writefile) == &quot;function&quot; then
-        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split&quot;) end
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
         pcall(writefile, cache, source)
     end
 end
@@ -420,7 +420,7 @@ chunk()</code></pre>
           <h2>Split runtime &amp; offline cache</h2>
           <p>Nameless Admin no longer ships its entire runtime as one huge source unit. The small loader coordinates ordered chunks, version checks, local caching, and outage fallback.</p>
         </div>
-        <div class='tag'>NA-split</div>
+        <div class='tag'>NA-split-gitlab</div>
       </div>
 
       <div class='feature-grid'>
@@ -430,7 +430,7 @@ chunk()</code></pre>
         </div>
         <div class='tile'>
           <h3>Chunk manifest</h3>
-          <p><code>NA-split/common/manifest.lua</code> carries the runtime build <code>version</code> and chunk <code>count</code>. On startup NA fetches the small remote manifest and compares it with the complete local cache.</p>
+          <p><code>NA-split-gitlab/common/manifest.lua</code> carries the runtime build <code>version</code> and chunk <code>count</code>. On startup NA fetches the small remote manifest and compares it with the complete local cache.</p>
         </div>
         <div class='tile'>
           <h3>Chunk cache</h3>
@@ -438,15 +438,15 @@ chunk()</code></pre>
         </div>
         <div class='tile'>
           <h3>Loader cache</h3>
-          <p>The active bootstrap is cached too: <code>NA-split/Source.lua</code> or <code>NA-split/NA testing.lua</code>. The manifest exposes a separate <code>loader_version</code>, so loader updates do not require pointless redownloads on every run.</p>
+          <p>The active bootstrap is cached too: <code>NA-split-gitlab/Source.lua</code> or <code>NA-split-gitlab/NA testing.lua</code>. The manifest exposes a separate <code>loader_version</code>, so loader updates do not require pointless redownloads on every run.</p>
         </div>
         <div class='tile'>
-          <h3>GitHub outage fallback</h3>
+          <h3>GitLab outage fallback</h3>
           <p>The resilient launcher first tries the remote loader. If that request or compile fails, it reads the matching local loader. That cached loader can then use the already-cached manifest and runtime chunks when the remote manifest is unavailable.</p>
         </div>
         <div class='tile'>
           <h3>First-run rule</h3>
-          <p>Offline fallback cannot exist before anything has been cached. A user needs one successful online run (or a manually supplied local loader + complete chunk cache) before NA can survive a GitHub outage.</p>
+          <p>Offline fallback cannot exist before anything has been cached. A user needs one successful online run (or a manually supplied local loader + complete chunk cache) before NA can survive a GitLab outage.</p>
         </div>
       </div>
 
@@ -455,7 +455,7 @@ chunk()</code></pre>
         <div class='tag'>Files</div>
       </div>
       <div class='tile code-box'>
-        <pre><code>NA-split/
+        <pre><code>NA-split-gitlab/
 ├── Source.lua
 ├── .Source_lua.version
 ├── NA testing.lua
@@ -468,7 +468,7 @@ chunk()</code></pre>
       </div>
 
       <div class='workflow-grid' style='margin-top:12px'>
-        <div class='tile'><h3>1. Loader</h3><p>Try GitHub. Compile-check the response. Save a usable loader locally.</p></div>
+        <div class='tile'><h3>1. Loader</h3><p>Try GitLab. Compile-check the response. Save a usable loader locally.</p></div>
         <div class='tile'><h3>2. Manifest</h3><p>Read any complete local cache, then check the remote manifest when available.</p></div>
         <div class='tile'><h3>3. Runtime</h3><p>Use matching local chunks, or fetch the newer remote set when the runtime version changed.</p></div>
         <div class='tile'><h3>4. Commit cache</h3><p>After a successful remote load, write chunk files first and the new manifest last so an interrupted update does not advertise an incomplete cache.</p></div>
@@ -476,7 +476,7 @@ chunk()</code></pre>
 
       <div class='tile' style='margin-top:12px'>
         <h3>Recognized chunk-cache roots</h3>
-        <p><code>NA-split/common/</code>, <code>Nameless-Admin/NA-split/common/</code>, and <code>Nameless Admin/NA-split/common/</code>. The matching loader cache is stored one directory above <code>common/</code> for the selected root.</p>
+        <p><code>NA-split-gitlab/common/</code>, <code>Nameless-Admin/NA-split-gitlab/common/</code>, and <code>Nameless Admin/NA-split-gitlab/common/</code>. The matching loader cache is stored one directory above <code>common/</code> for the selected root.</p>
       </div>
     </section>
 
@@ -490,7 +490,7 @@ chunk()</code></pre>
         <div class='tile'><h3>Players</h3><p>Player selectors support aliases, exact UserId/name/display targeting, unions, include/exclude filters, teams, radius checks, cursor targeting, and persistent loop targets.</p></div>
         <div class='tile'><h3>Plugins</h3><p>Native .na and Infinite Yield-style .iy support, plus a built-in Plugin Maker with visual actions, code editors, ServiceResolver service selection, preview and installation.</p></div>
         <div class='tile'><h3>UI tools</h3><p>Command bar, settings, notifications, user buttons and mobile-aware controls.</p></div>
-        <div class='tile'><h3>Split runtime</h3><p>Versioned runtime chunks plus a persistent loader/chunk cache reduce giant compile units and provide a local fallback when GitHub is unavailable.</p></div>
+        <div class='tile'><h3>Split runtime</h3><p>Versioned runtime chunks plus a persistent loader/chunk cache reduce giant compile units and provide a local fallback when GitLab is unavailable.</p></div>
         <div class='tile'><h3>Integrations</h3><p>Webhook helpers, teleport scripts, server info copying and Bloxstrap RPC text.</p></div>
       </div>
     </section>
