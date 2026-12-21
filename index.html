@@ -1,0 +1,1359 @@
+<!DOCTYPE html> 
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+  <title>Nameless Admin Documentation</title>
+  <link rel='icon' type='image/png' href='https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png'>
+  <link rel='apple-touch-icon' href='https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png'>
+  <meta name='theme-color' content='#050505'>
+  <meta property='og:title' content='Nameless Admin Documentation'>
+  <meta property='og:description' content='Docs, commands and plugins for Nameless Admin.'>
+  <meta property='og:type' content='website'>
+  <meta property='og:image' content='https://ltseverydayyou.github.io/Nameless-Admin/Github_Images/banner.png'>
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content='Nameless Admin Documentation'>
+  <meta name='twitter:description' content='Docs, commands and plugins for Nameless Admin.'>
+  <meta name='twitter:image' content='https://ltseverydayyou.github.io/Nameless-Admin/Github_Images/banner.png'>
+
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #080b11;
+  --surface: #121720;
+  --surface-2: #171e2a;
+  --text: #f4f7fc;
+  --muted: #a8b4c6;
+  --dim: #8d9aae;
+  --line: rgba(173, 202, 241, .13);
+  --line2: rgba(173, 202, 241, .26);
+  --panel: rgba(255,255,255,.032);
+  --panel2: rgba(255,255,255,.075);
+  --panel3: rgba(255,255,255,.12);
+  --accent: #89d2fa;
+  --shadow: 0 16px 50px rgba(0,0,0,.19);
+  --page: 1280px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --kw: #c586ff;
+  --fn: #7dd3fc;
+  --method: #fde68a;
+  --str: #fca5a5;
+  --var: #93c5fd;
+  --num: #a7f3d0;
+  --prop: #f9a8d4;
+  --com: #82909e;
+  --pun: #d4d4d8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(94px + env(safe-area-inset-top)); }
+body {
+  min-width: 0; min-height: 100vh; margin: 0; color: var(--text);
+  background: radial-gradient(ellipse 64rem 32rem at 28% -15%, rgba(52, 104, 172, .20), transparent 75%),
+    radial-gradient(ellipse 36rem 28rem at 100% 14%, rgba(35, 93, 144, .095), transparent 70%), var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+body::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 38rem; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 52px 52px; mask-image: linear-gradient(#000,transparent); z-index: 0;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #b6e5ff; color: #09131d; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 150; border-radius: 8px; background: white; color: #101820; padding: 12px 16px; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+.topbar {
+  position: sticky; top: 0; z-index: 70; padding-top: env(safe-area-inset-top);
+  background: rgba(9, 12, 18, .91); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.topbar-inner {
+  width: min(100%, var(--page)); margin-inline: auto; min-height: 70px;
+  padding: 10px clamp(16px, 3.5vw, 30px);
+  display: flex; align-items: center; gap: 18px; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 0 0 auto; text-decoration: none; }
+.brand-icon { display: grid; place-items: center; position: relative; width: 42px; height: 42px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface-2); }
+.brand-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+.brand-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--accent); font-size: 12px; font-weight: 900; }
+.brand-icon.is-fallback img { display: none; }
+.brand-icon.is-fallback .brand-fallback { display: flex; }
+.brand-main { display: block; font-size: 14px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+.brand-sub { display: block; font-size: 11px; margin-top: 3px; color: var(--muted); }
+.nav { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-width: 0; }
+.nav a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 8px; color: var(--muted); text-decoration: none;
+  white-space: nowrap; font-size: 12.5px; font-weight: 650;
+  transition: color .17s ease, background .17s ease, border-color .17s ease;
+}
+.nav a:hover, .nav a.is-active { color: var(--text); background: var(--panel2); }
+.nav a.is-active { border-color: var(--line); }
+.nav a.nav-support { color: #08151f; background: #b0e0fa; font-weight: 800; margin-inline: 4px; }
+.nav a.nav-support:hover { background: #d3efff; color: #07151f; }
+.menu-btn { display: none; justify-content: center; align-items: center; gap: 10px; min-height: 42px; min-width: 88px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font-size: 13px; font-weight: 750; }
+.menu-lines, .menu-lines::before, .menu-lines::after { display: block; position: relative; width: 17px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease; }
+.menu-lines::before, .menu-lines::after { content:''; position: absolute; left:0; }
+.menu-lines::before { top: -6px; }
+.menu-lines::after { top: 6px; }
+.menu-btn[aria-expanded='true'] .menu-lines { background: transparent; }
+.menu-btn[aria-expanded='true'] .menu-lines::before { transform: translateY(6px) rotate(45deg); background: var(--text); }
+.menu-btn[aria-expanded='true'] .menu-lines::after { transform: translateY(-6px) rotate(-45deg); background: var(--text); }
+.page { position: relative; z-index: 1; width: min(100%, var(--page)); margin-inline: auto; padding: 30px clamp(16px, 3.5vw, 30px) calc(76px + env(safe-area-inset-bottom)); }
+.hero, .section-grid { display: grid; gap: 18px; align-items: stretch; grid-template-columns: minmax(0, 1.55fr) minmax(290px, .72fr); }
+.section-grid { grid-template-columns: minmax(0, 1.35fr) minmax(285px, .78fr); align-items: start; }
+.section { margin-top: 20px; scroll-margin-top: calc(96px + env(safe-area-inset-top)); }
+.card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.009) 55%), rgba(15,20,29,.96); box-shadow: var(--shadow); }
+.pad { padding: clamp(18px, 2.4vw, 28px); }
+.hero-main { min-height: 350px; display: flex; flex-direction: column; gap: 32px; justify-content: space-between; position: relative; overflow: hidden; }
+.hero-main::before { content: ''; position: absolute; width: 320px; height: 320px; right: -138px; top: -160px; border: 1px solid rgba(137,210,250,.15); border-radius: 50%; box-shadow: 0 0 0 44px rgba(137,210,250,.025), 0 0 0 90px rgba(137,210,250,.015); pointer-events: none; }
+.hero-main > * { position: relative; }
+.hero-side, .loader-grid, .feature-grid, .workflow-grid, .api-grid { display: grid; gap: 12px; min-width: 0; }
+.hero-side { align-content: start; }
+.loader-grid { grid-template-columns: minmax(0, 1fr); }
+.feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workflow-grid, .api-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eyebrow { display: inline-flex; width: fit-content; max-width: 100%; padding: 7px 11px; border: 1px solid rgba(137,210,250,.25); border-radius: 7px; background: rgba(137,210,250,.09); color: #bae7ff; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 18px; }
+h1,h2,h3,p { margin-top: 0; }
+h1 { max-width: 700px; margin-bottom: 18px; font-size: clamp(37px, 5vw, 67px); line-height: 1.02; letter-spacing: -.06em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin-bottom: 10px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.3; }
+p { margin-bottom: 12px; color: var(--muted); line-height: 1.63; }
+.lead { max-width: 710px; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.7; margin-bottom: 0; }
+.actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.btn,.copy { min-height: 42px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--panel2); color: var(--text); text-decoration: none; text-align: center; font-size: 12.5px; font-weight: 760; line-height: 1.25; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.btn.primary, .copy[data-copied='true'] { border-color: #c5eaff; background: #bce5fb; color: #07141e; }
+.btn.support-btn { border-color: rgba(137,210,250,.45); background: rgba(137,210,250,.09); color: #ccecff; }
+.copy { min-height: 36px; padding: 7px 12px; font-size: 12px; flex: 0 0 auto; }
+.mini-stat,.quick-link,.tile,.cmd,.dc-card,.list li { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.035); }
+.mini-stat, .tile, .cmd { padding: 16px; }
+.mini-stat strong { display: block; font-size: clamp(29px, 3vw, 38px); line-height: 1.12; letter-spacing: -.05em; margin-bottom: 7px; }
+.mini-stat span, .quick-link span, .tile p { color: var(--muted); font-size: 13px; line-height: 1.52; }
+.tile p { margin-bottom: 0; }
+.quick-link { padding: 13px 15px; display: flex; gap: 14px; align-items: center; justify-content: space-between; text-decoration: none; }
+.quick-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.quick-link > span:last-child { flex: 0 0 auto; color: var(--accent); font-size: 18px; }
+.quick-link b { color: var(--text); font-weight: 750; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.card-head > div { min-width: 0; }
+.card-head p { margin-bottom: 0; }
+.tag { flex: 0 0 auto; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line2); background: rgba(137,210,250,.045); color: #bed9e9; font-size: 11px; font-weight: 800; }
+pre { max-width: 100%; margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; background: #090d14; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 12.5px; }
+pre code { display: block; width: max-content; min-width: 100%; padding: 16px; color: #e3e9f4; line-height: 1.65; tab-size: 4; }
+.code-box { display: grid; gap: 10px; min-width: 0; }
+.copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.copy-row b { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.luau .kw { color: var(--kw); font-weight: 700; }
+.luau .fn { color: var(--fn); }
+.luau .method { color: var(--method); }
+.luau .str { color: var(--str); }
+.luau .var { color: var(--var); }
+.luau .num { color: var(--num); }
+.luau .prop { color: var(--prop); }
+.luau .com { color: var(--com); font-style: italic; }
+.luau .pun, .luau .op { color: var(--pun); }
+.list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.list li { padding: 12px 13px; color: var(--muted); font-size: 13px; line-height: 1.58; overflow-wrap: anywhere; }
+.list code { color: var(--text); overflow-wrap: anywhere; }
+.searchbar { display: flex; gap: 10px; position: sticky; top: calc(83px + env(safe-area-inset-top)); z-index: 30; margin-bottom: 15px; padding: 10px; border: 1px solid var(--line2); border-radius: 12px; background: rgba(12,17,25,.97); box-shadow: 0 9px 26px rgba(0,0,0,.22); }
+.searchbar input { width: 100%; min-width: 0; flex: 1; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: #161f2b; color: var(--text); outline: none; font-size: 15px; }
+.searchbar input:focus { border-color: #85c5ea; box-shadow: 0 0 0 3px rgba(137,210,250,.09); }
+.searchbar input::placeholder { color: var(--dim); }
+.count { flex: 0 0 auto; min-width: 90px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; min-width: 0; }
+.cmd { overflow: hidden; }
+.cmd-top { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; margin-bottom: 9px; }
+.cmd h3 { min-width: 0; margin-bottom: 0; overflow-wrap: anywhere; }
+.cmd p { margin-bottom: 13px; font-size: 13px; overflow-wrap: anywhere; }
+.usage { display: block; width: 100%; max-width: 100%; overflow-x: auto; white-space: nowrap; padding: 11px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 7px; background: #0b1018; color: #eaf1fc; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: var(--panel); font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+.empty { grid-column: 1/-1; padding: 25px; color: var(--muted); border: 1px dashed var(--line2); border-radius: 10px; text-align: center; }
+.dc-card { display: grid; grid-template-columns: 54px minmax(0,1fr); align-items: center; gap: 12px; padding: 12px; }
+.dc-card img { width: 54px; height: 54px; object-fit: cover; border: 1px solid var(--line); border-radius: 9px; }
+.dc-card > div { min-width: 0; }
+.dc-name { font-weight: 800; overflow-wrap: anywhere; }
+.dc-meta { font-size: 12px; line-height: 1.5; margin-top: 3px; color: var(--muted); }
+.footer { padding: 27px 0 8px; color: var(--dim); font-size: 12px; text-align: center; }
+.na-scroll-progress { position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 2px; pointer-events: none; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.na-back-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 65; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 10px; background: #17212c; color: var(--text); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.na-show-top .na-back-top { opacity: 1; visibility: visible; transform: none; }
+.na-toast { position: fixed; z-index: 120; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); padding: 12px 17px; transform: translate(-50%, 12px); border: 1px solid var(--line2); border-radius: 10px; background: #203141; color: #f5fbff; font-size: 13px; font-weight: 750; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.na-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) and (pointer: fine) {
+  .card,.quick-link,.tile,.cmd,.btn,.copy,.nav a { transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+  .card:hover { border-color: var(--line2); }
+  .quick-link:hover,.tile:hover,.cmd:hover { background: rgba(137,210,250,.06); border-color: rgba(137,210,250,.24); }
+  .quick-link:hover { transform: translateY(-2px); }
+  .btn:hover,.copy:hover { border-color: rgba(137,210,250,.6); transform: translateY(-1px); }
+  .btn.primary:hover { background: #e2f5ff; }
+}
+@media (min-width: 1101px) and (max-width: 1210px) {
+  .brand-sub { display: none; }
+  .topbar-inner { gap: 10px; }
+  .nav a { padding-inline: 8px; }
+}
+@media (max-width: 1100px) {
+  .topbar-inner { position: relative; min-height: 66px; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
+  .nav {
+    display: none; position: absolute; top: calc(100% - 1px); right: clamp(16px, 3.5vw, 30px); left: clamp(16px, 3.5vw, 30px);
+    max-height: calc(100dvh - 84px - env(safe-area-inset-top)); overflow-y: auto; z-index: 75;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 12px;
+    border: 1px solid var(--line2); border-radius: 0 0 13px 13px; background: #131b27; box-shadow: 0 22px 45px rgba(0,0,0,.58);
+    overscroll-behavior: contain;
+  }
+  .nav.is-open { display: grid; }
+  .nav a { min-width: 0; min-height: 44px; justify-content: flex-start; white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+  .nav a.nav-support { margin: 0; }
+  .searchbar { top: calc(78px + env(safe-area-inset-top)); }
+}
+@media (max-width: 930px) {
+  .hero, .section-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-main { min-height: 310px; }
+  .hero-side { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; }
+  .hero-side .mini-stat { grid-column: 1/-1; }
+  .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  .page { padding-top: 18px; }
+  .nav { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .hero-side { grid-template-columns: 1fr; }
+  .hero-side .mini-stat { grid-column: auto; }
+  .hero-main { min-height: auto; gap: 26px; }
+  .feature-grid,.workflow-grid,.api-grid { grid-template-columns: 1fr; }
+  .section { margin-top: 14px; }
+  .searchbar { position: static; }
+}
+@media (max-width: 440px) {
+  .topbar-inner { padding-inline: 14px; }
+  .brand-icon { width: 38px; height: 38px; }
+  .brand-main { font-size: 13px; }
+  .brand-sub { display: none; }
+  .page { padding-inline: 12px; }
+  .pad { padding: 16px; }
+  .hero-main { padding: 22px 18px; }
+  h1 { font-size: clamp(35px,10vw,43px); }
+  .actions .btn { flex: 1 1 calc(50% - 9px); }
+  .actions .support-btn { flex-basis: 100%; }
+  .card-head { gap: 10px; }
+  .card-head .tag { font-size: 10px; }
+  .searchbar { flex-direction: column; }
+  .searchbar .count { min-height: 36px; }
+  .cmd { padding: 14px; }
+  .nav { left: 10px; right: 10px; padding: 9px; gap: 5px; }
+  .nav a { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .card-head { flex-wrap: wrap; }
+  .card-head .tag { margin-left: 0; }
+  .nav { grid-template-columns: 1fr; }
+  .actions .btn { flex-basis: 100%; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .topbar { position: relative; }
+  .topbar-inner { min-height: 56px; padding-block: 6px; }
+  .nav { max-height: calc(100dvh - 56px); }
+  .page { padding-top: 14px; }
+  .hero-main { min-height: auto; }
+  .hero { grid-template-columns: minmax(0,1.3fr) minmax(250px,.7fr); }
+  .hero-side { grid-template-columns: minmax(0,1fr); }
+  .hero-side .mini-stat { grid-column: auto; }
+  h1 { font-size: clamp(33px,4.5vw,49px); }
+  .searchbar { position: static; }
+  .section { scroll-margin-top: 16px; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 680px) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .na-toast, .na-back-top { transform: none !important; }
+}
+  </style>
+</head>
+<body>
+  <a class='skip-link' href='#top'>Skip to content</a>
+  <header class='topbar'>
+    <div class='topbar-inner'>
+      <a class='brand' href='#top' aria-label='Nameless Admin Docs'>
+        <span class='brand-icon'><img src='https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png' alt=''><span class='brand-fallback' aria-hidden='true'>NA</span></span>
+        <span>
+          <span class='brand-main'>Nameless Admin</span>
+          <span class='brand-sub'>Docs, commands, plugins</span>
+        </span>
+      </a>
+      <button class='menu-btn' type='button' aria-controls='page-nav' aria-expanded='false' aria-label='Open navigation'><span class='menu-lines' aria-hidden='true'></span><span>Menu</span></button>
+      <nav class='nav' id='page-nav' aria-label='Page navigation'>
+        <a href='#loaders'>Load</a>
+        <a href='#split-runtime'>Split/cache</a>
+        <a href='#features'>Features</a>
+        <a href='#workflow'>Use</a>
+        <a href='#selectors'>Selectors</a>
+        <a href='#plugin-maker'>Maker</a>
+        <a href='#plugins'>Plugins</a>
+        <a href='#commands'>Commands</a>
+        <a href='#patched'>Patched</a>
+        <a class='nav-support' href='https://ko-fi.com/ltseverydayyou' target='_blank' rel='noopener noreferrer'>Support</a>
+        <a href='#discord'>Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class='page' id='top' tabindex='-1'>
+    <section class='hero'>
+      <div class='card pad hero-main'>
+        <div>
+          <div class='eyebrow'>Roblox admin utility</div>
+          <h1>Docs for Nameless Admin.</h1>
+          <p class='lead'>Load the script, understand the split/offline cache, find commands, build .na/.iy plugins with Plugin Maker, check manual plugin examples, and copy useful stuff without digging through walls of text.</p>
+        </div>
+        <div class='actions'>
+          <a class='btn primary' href='#loaders'>Get loader</a>
+          <a class='btn support-btn' href='https://ko-fi.com/ltseverydayyou' target='_blank' rel='noopener noreferrer'>Support Nameless Admin</a>
+          <a class='btn' href='#commands'>Browse commands</a>
+          <a class='btn' href='https://github.com/ltseverydayyou/Nameless-Admin'>GitLab</a>
+        </div>
+      </div>
+
+      <aside class='card pad hero-side'>
+        <div class='mini-stat'>
+          <strong id='stat-cmds'>...</strong>
+          <span>commands Nameless Admin has</span>
+        </div>
+        <a class='quick-link' href='#split-runtime'><span><b>Split runtime</b><br>chunk + loader cache and offline fallback</span><span>→</span></a>
+        <a class='quick-link' href='#plugin-maker'><span><b>Plugin Maker</b><br>build .na/.iy plugins in NA</span><span>→</span></a>
+        <a class='quick-link' href='#discord'><span><b>Community</b><br>updates and support</span><span>→</span></a>
+      </aside>
+    </section>
+
+
+    <section class='section section-grid' id='loaders'>
+      <div class='card pad'>
+        <div class='card-head'>
+          <div><h2>Loaders</h2><p>These launchers prefer GitLab, save a validated local loader, and fall back to that copy when GitLab cannot be reached.</p></div>
+          <div class='tag'>Luau</div>
+        </div>
+        <div class='loader-grid'>
+          <div class='tile code-box'>
+            <div class='copy-row'><b>Main · resilient</b><button class='copy' data-copy='main-code'>Copy</button></div>
+            <pre><code id='main-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/Source.lua&quot;
+local cache = &quot;NA-split-gitlab/Source.lua&quot;
+local ok, source = pcall(game.HttpGet, game, url)
+local chunk, compileError
+
+if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
+    chunk, compileError = loadstring(source)
+    if chunk and type(writefile) == &quot;function&quot; then
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
+        pcall(writefile, cache, source)
+    end
+end
+
+if not chunk and type(readfile) == &quot;function&quot; then
+    local readOk, cached = pcall(readfile, cache)
+    if readOk and type(cached) == &quot;string&quot; and cached ~= &quot;&quot; then
+        chunk, compileError = loadstring(cached)
+    end
+end
+
+assert(chunk, compileError or &quot;Nameless Admin loader unavailable and no local cache exists&quot;)
+chunk()</code></pre>
+          </div>
+          <div class='tile code-box'>
+            <div class='copy-row'><b>Testing · resilient</b><button class='copy' data-copy='test-code'>Copy</button></div>
+            <pre><code id='test-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/NA%20testing.lua&quot;
+local cache = &quot;NA-split-gitlab/NA testing.lua&quot;
+local ok, source = pcall(game.HttpGet, game, url)
+local chunk, compileError
+
+if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
+    chunk, compileError = loadstring(source)
+    if chunk and type(writefile) == &quot;function&quot; then
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
+        pcall(writefile, cache, source)
+    end
+end
+
+if not chunk and type(readfile) == &quot;function&quot; then
+    local readOk, cached = pcall(readfile, cache)
+    if readOk and type(cached) == &quot;string&quot; and cached ~= &quot;&quot; then
+        chunk, compileError = loadstring(cached)
+    end
+end
+
+assert(chunk, compileError or &quot;Nameless Admin testing loader unavailable and no local cache exists&quot;)
+chunk()</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <aside class='card pad'>
+        <div class='card-head'>
+          <div><h2>Quick info</h2><p>Small things that matter.</p></div>
+          <div class='tag'>Basics</div>
+        </div>
+        <ul class='list'>
+          <li>Default prefix is <code>;</code>.</li>
+          <li>The first successful online run seeds the local loader and runtime-chunk cache for later offline use.</li>
+          <li>Executors need file APIs such as <code>readfile</code>/<code>writefile</code> for persistent offline caching.</li>
+          <li>Run <code>pluginmaker</code> to build, preview, save, install, or edit plugins without starting from raw code.</li>
+          <li>Plugins go inside <code>Nameless-Admin/Plugins</code> or <code>Nameless-Admin/PluginsIY</code>.</li>
+          <li>The command list shows what Nameless Admin currently has.</li>
+          <li>Use the search box below to filter commands quickly.</li>
+          <li>Player selectors work anywhere a command accepts <code>&lt;player&gt;</code>, like <code>fling nearest</code>, <code>view alive+closest</code>, <code>hitbox all-me 8</code>, or <code>to %red</code>.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class='section card pad' id='split-runtime'>
+      <div class='card-head'>
+        <div>
+          <h2>Split runtime &amp; offline cache</h2>
+          <p>Nameless Admin no longer ships its entire runtime as one huge source unit. The small loader coordinates ordered chunks, version checks, local caching, and outage fallback.</p>
+        </div>
+        <div class='tag'>NA-split-gitlab</div>
+      </div>
+
+      <div class='feature-grid'>
+        <div class='tile'>
+          <h3>Why it is split</h3>
+          <p><code>Source.lua</code> and <code>NA testing.lua</code> are small bootstraps. They compile and execute the ordered <code>part-XXX.lua</code> files independently in the same private runtime environment instead of feeding the executor one multi-megabyte source unit.</p>
+        </div>
+        <div class='tile'>
+          <h3>Chunk manifest</h3>
+          <p><code>NA-split-gitlab/common/manifest.lua</code> carries the runtime build <code>version</code> and chunk <code>count</code>. On startup NA fetches the small remote manifest and compares it with the complete local cache.</p>
+        </div>
+        <div class='tile'>
+          <h3>Chunk cache</h3>
+          <p>If the remote runtime version is newer, NA downloads the required chunks, runs them, then writes the chunk files and finally the new manifest. If versions match, it loads the local chunks instead of redownloading them.</p>
+        </div>
+        <div class='tile'>
+          <h3>Loader cache</h3>
+          <p>The active bootstrap is cached too: <code>NA-split-gitlab/Source.lua</code> or <code>NA-split-gitlab/NA testing.lua</code>. The manifest exposes a separate <code>loader_version</code>, so loader updates do not require pointless redownloads on every run.</p>
+        </div>
+        <div class='tile'>
+          <h3>GitLab outage fallback</h3>
+          <p>The resilient launcher first tries the remote loader. If that request or compile fails, it reads the matching local loader. That cached loader can then use the already-cached manifest and runtime chunks when the remote manifest is unavailable.</p>
+        </div>
+        <div class='tile'>
+          <h3>First-run rule</h3>
+          <p>Offline fallback cannot exist before anything has been cached. A user needs one successful online run (or a manually supplied local loader + complete chunk cache) before NA can survive a GitLab outage.</p>
+        </div>
+      </div>
+
+      <div class='card-head' style='margin-top:18px'>
+        <div><h3>Workspace layout</h3><p>The normal cache lives in the executor workspace. NA also recognizes the older nested chunk-cache roots for compatibility.</p></div>
+        <div class='tag'>Files</div>
+      </div>
+      <div class='tile code-box'>
+        <pre><code>NA-split-gitlab/
+├── Source.lua
+├── .Source_lua.version
+├── NA testing.lua
+├── .NA_testing_lua.version
+└── common/
+    ├── manifest.lua
+    ├── part-001.lua
+    ├── part-002.lua
+    └── ...</code></pre>
+      </div>
+
+      <div class='workflow-grid' style='margin-top:12px'>
+        <div class='tile'><h3>1. Loader</h3><p>Try GitLab. Compile-check the response. Save a usable loader locally.</p></div>
+        <div class='tile'><h3>2. Manifest</h3><p>Read any complete local cache, then check the remote manifest when available.</p></div>
+        <div class='tile'><h3>3. Runtime</h3><p>Use matching local chunks, or fetch the newer remote set when the runtime version changed.</p></div>
+        <div class='tile'><h3>4. Commit cache</h3><p>After a successful remote load, write chunk files first and the new manifest last so an interrupted update does not advertise an incomplete cache.</p></div>
+      </div>
+
+      <div class='tile' style='margin-top:12px'>
+        <h3>Recognized chunk-cache roots</h3>
+        <p><code>NA-split-gitlab/common/</code>, <code>Nameless-Admin/NA-split-gitlab/common/</code>, and <code>Nameless Admin/NA-split-gitlab/common/</code>. The matching loader cache is stored one directory above <code>common/</code> for the selected root.</p>
+      </div>
+    </section>
+
+    <section class='section card pad' id='features'>
+      <div class='card-head'>
+        <div><h2>What it covers</h2><p>Short version of what Nameless Admin is built around.</p></div>
+        <div class='tag'>Features</div>
+      </div>
+      <div class='feature-grid'>
+        <div class='tile'><h3>Commands</h3><p>Admin command workflow with aliases, arguments, patched commands and quick search.</p></div>
+        <div class='tile'><h3>Players</h3><p>Player selectors support aliases, exact UserId/name/display targeting, unions, include/exclude filters, teams, radius checks, cursor targeting, and persistent loop targets.</p></div>
+        <div class='tile'><h3>Plugins</h3><p>Native .na and Infinite Yield-style .iy support, plus a built-in Plugin Maker with visual actions, code editors, ServiceResolver service selection, preview and installation.</p></div>
+        <div class='tile'><h3>UI tools</h3><p>Command bar, settings, notifications, user buttons and mobile-aware controls.</p></div>
+        <div class='tile'><h3>Split runtime</h3><p>Versioned runtime chunks plus a persistent loader/chunk cache reduce giant compile units and provide a local fallback when GitLab is unavailable.</p></div>
+        <div class='tile'><h3>Integrations</h3><p>Webhook helpers, teleport scripts, server info copying and Bloxstrap RPC text.</p></div>
+      </div>
+    </section>
+
+    <section class='section section-grid' id='workflow'>
+      <div class='card pad'>
+        <div class='card-head'>
+          <div><h2>Basic use</h2><p>No long guide. Just the normal flow.</p></div>
+          <div class='tag'>Start</div>
+        </div>
+        <div class='workflow-grid'>
+          <div class='tile'><h3>1. Execute</h3><p>Run the main loader from your executor.</p></div>
+          <div class='tile'><h3>2. Open command bar</h3><p>Press the prefix key. Default is <code>;</code>.</p></div>
+          <div class='tile'><h3>3. Run command</h3><p>Try <code>fly 3</code>, <code>noclip</code> or <code>view random</code>.</p></div>
+          <div class='tile'><h3>4. Add plugins</h3><p>Run <code>pluginmaker</code> to build one visually, or drop an existing .na/.iy file in the right plugin folder and reload it.</p></div>
+        </div>
+      </div>
+
+      <aside class='card pad' id='discord'>
+        <div class='card-head'>
+          <div><h2>Discord</h2><p>Updates, support and plugins.</p></div>
+          <div class='tag'>Server</div>
+        </div>
+        <div class='dc-card'>
+          <img id='dc-icon' src='https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png' alt='Discord icon'>
+          <div>
+            <div class='dc-name' id='dc-name'>Join the Discord server</div>
+            <div class='dc-meta'><span id='dc-members'></span> <span id='dc-online'></span></div>
+          </div>
+        </div>
+        <div class='actions' style='margin-top:12px'>
+          <a class='btn primary' href='https://discord.gg/zzjYhtMGFD'>Join Discord</a>
+        </div>
+      </aside>
+    </section>
+
+
+    <section class='section card pad' id='selectors'>
+      <div class='card-head'>
+        <div>
+          <h2>Player selectors</h2>
+          <p>Use these anywhere a command accepts a player argument. Examples: <code>fling nearest</code>, <code>view alive+closest</code>, <code>hitbox all-me 8</code>, <code>bring %red</code>, and <code>tp userid:123456</code>.</p>
+        </div>
+        <div class='tag'>Targets</div>
+      </div>
+
+      <div class='cmd-grid'>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Basic</h3><span class='tag'>selectors</span></div>
+          <p>Common direct target groups and their aliases.</p>
+          <code class='usage'>all · everyone · * · others · other · me · self · random · nearest · closest · farthest · furthest</code>
+          <div class='chips'>
+            <span>all/everyone/* = every player</span><span>others/other = everyone except you</span><span>me/self = your player</span><span>random = one random other player</span><span>nearest/closest = closest player</span><span>farthest/furthest = most distant player</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Team-aware</h3><span class='tag'>teams</span></div>
+          <p>Target teammates or players outside your team. Neutral/no-team players are treated as nonteam.</p>
+          <code class='usage'>team · teammate · teammates · allies · ally · nonteam · nonteams · noteam · noteams · notteam · enemies · enemy</code>
+          <div class='chips'>
+            <span>team/teammates/allies = same team</span><span>nonteam/enemies = outside your team</span><span>local player is excluded from team groups</span><span>neutral players count as nonteam</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Team prefix</h3><span class='tag'>prefix</span></div>
+          <p>Target players by team name prefix.</p>
+          <code class='usage'>%&lt;team prefix&gt;</code>
+          <div class='chips'>
+            <span>%red</span><span>%blue</span><span>%survivor</span><span>matches Team.Name from the start</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>State filters</h3><span class='tag'>status</span></div>
+          <p>Target by character state, rig type, or basic avatar checks.</p>
+          <code class='usage'>alive · dead · seated · sat · stood · standing · r6 · r15 · invisible · bacon · slenders · short</code>
+          <div class='chips'>
+            <span>alive/dead = humanoid health</span><span>seated/sat = sitting</span><span>stood/standing = not sitting</span><span>r6/r15 = rig type</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Social</h3><span class='tag'>filters</span></div>
+          <p>Target friends or non-friends.</p>
+          <code class='usage'>friends · friend · nonfriends · nonfriend</code>
+          <div class='chips'>
+            <span>friends/friend = Roblox friends</span><span>nonfriends/nonfriend = not friends</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Pattern selectors</h3><span class='tag'>patterns</span></div>
+          <p>Selectors that carry a number or query inside the argument.</p>
+          <code class='usage'>#3 · 3 · age30 · group123456 · rad50 · cursor</code>
+          <div class='chips'>
+            <span>#N / N = N random players</span><span>ageN = account age at or below N days</span><span>groupID = group members</span><span>radN = players within N studs</span><span>cursor = player under your mouse</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>NPC selectors</h3><span class='tag'>npc</span></div>
+          <p>Use NPC selectors for supported NPC-aware commands. A selector may be placed after <code>npc:</code>, <code>npcs:</code>, or inside brackets.</p>
+          <code class='usage'>npc · npcs · npc:nearest · npc:[alive] · npcs:rad50 · npc:[nearest,farthest]</code>
+          <div class='chips'>
+            <span>NPC names and humanoid display names use prefix matching</span><span>random/nearest/farthest</span><span>alive/dead/seated/stood</span><span>#N and radN</span><span>comma or | joins NPC results</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Name matching</h3><span class='tag'>players</span></div>
+          <p>Plain text matches usernames or display names by prefix. Prefixing the query with <code>@</code> restricts it to usernames.</p>
+          <code class='usage'>ghost · displaynameprefix · @usernameprefix</code>
+          <div class='chips'>
+            <span>plain text = username or DisplayName prefix</span><span>@name = username prefix only</span><span>case-insensitive</span>
+          </div>
+        </article>
+
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Explicit player fields</h3><span class='tag'>exact</span></div>
+          <p>Choose which player field is searched instead of relying on normal username/display-name matching.</p>
+          <code class='usage'>userid:&lt;id&gt; · id:&lt;id&gt; · username:&lt;prefix&gt; · name:&lt;prefix&gt; · display:&lt;prefix&gt;</code>
+          <div class='chips'>
+            <span>userid/id = exact numeric UserId</span><span>username/name = username prefix only</span><span>display = DisplayName prefix only</span><span>use UserId when names may change</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Combine and filter</h3><span class='tag'>syntax</span></div>
+          <p>Join separate result groups with a comma or pipe. Within one group, use <code>+</code> to narrow the current results and <code>-</code> to remove matches.</p>
+          <code class='usage'>nearest,farthest · nearest|farthest · alive+nearest · all-me · others-dead · team+rad50</code>
+          <div class='chips'>
+            <span>comma / | = union of result groups</span><span>+ = intersect/narrow</span><span>- = exclude</span><span>operations run from left to right</span><span>duplicates are removed</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Persistent loop targets</h3><span class='tag'>rejoin</span></div>
+          <p>Long-running target commands resolve the selector first, then remember each matched player by UserId.</p>
+          <code class='usage'>loopfling nearest · bang random · glue username:player</code>
+          <div class='chips'>
+            <span>dynamic selector chooses the initial target</span><span>leaving pauses that target</span><span>rejoining reacquires the new Player instance</span><span>does not switch to a new nearest/random player</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class='section card pad' id='esp-commands'>
+      <div class='card-head'>
+        <div>
+          <h2>ESP / Chams targeting commands</h2>
+          <p>Dedicated ESP commands for all players, enemies/nonteam, allies, and specific teams.</p>
+        </div>
+        <div class='tag'>ESP</div>
+      </div>
+      <div class='cmd-grid'>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Player ESP</h3><span class='tag'>players</span></div>
+          <p>Normal player ESP plus explicit all-player reset.</p>
+          <code class='usage'>esp · espplayers · playeresp · espall · allesp · espallplayers</code>
+          <div class='chips'><span>espall clears team filtering</span><span>excludes local player</span></div>
+        </article>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Enemy / nonteam ESP</h3><span class='tag'>teams</span></div>
+          <p>Targets players outside your team. In no-team games, it targets all other players.</p>
+          <code class='usage'>espenemies · espenemy · espnonteam · espnonteams · espnoteam · espnoteams</code>
+          <div class='chips'><span>enemyesp</span><span>enemiesesp</span><span>nonteamesp</span><span>noteamesp</span></div>
+        </article>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Ally / teammate ESP</h3><span class='tag'>teams</span></div>
+          <p>Targets only your current team.</p>
+          <code class='usage'>espallies · espally · espteammates · espteamates</code>
+          <div class='chips'><span>allyesp</span><span>alliesesp</span><span>teammateesp</span></div>
+        </article>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Specific team ESP</h3><span class='tag'>prefix</span></div>
+          <p>Targets players whose team name starts with the given text.</p>
+          <code class='usage'>espteam &lt;team prefix&gt; · teamesp · espteamname · espbyteam · locateteam</code>
+          <div class='chips'><span>espteam red</span><span>espteam survivor</span><span>no args = current team/allies</span></div>
+        </article>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Chams team variants</h3><span class='tag'>chams</span></div>
+          <p>Same targeting modes as ESP, but without the text labels.</p>
+          <code class='usage'>chamsenemies · chamsnonteam · chamsallies · chamsteammates · chamsteam &lt;team prefix&gt;</code>
+          <div class='chips'><span>enemychams</span><span>nonteamchams</span><span>allychams</span><span>teamchams</span></div>
+        </article>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Disable ESP / Chams</h3><span class='tag'>off</span></div>
+          <p>Turns off player ESP/chams modes.</p>
+          <code class='usage'>unesp · unchams · unespteam · unespenemies · unespallies · unchamsteam</code>
+          <div class='chips'><span>also disables team-filtered player ESP</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class='section card pad' id='extras'>
+      <div class='card-head'>
+        <div>
+          <h2>Other command systems worth documenting</h2>
+          <p>These are useful but easy to miss when only browsing the raw command list.</p>
+        </div>
+        <div class='tag'>Extras</div>
+      </div>
+      <div class='api-grid'>
+        <div class='tile'><h3>Part / model ESP</h3><p><code>pesp</code>, <code>pespfind</code>, <code>folderesp</code>, <code>modelesp</code>, <code>unanchored</code>, <code>collisionesp</code>, <code>nocollisionesp</code>, and matching <code>un...</code> commands.</p></div>
+        <div class='tile'><h3>Aura tools</h3><p><code>aura [distance]</code> and <code>npcaura [distance]</code> repeatedly touch nearby targets with your equipped tool. <code>unaura</code> and <code>unnpcaura</code> stop them.</p></div>
+        <div class='tile'><h3>Hitbox targeting</h3><p><code>hitbox &lt;player/selector&gt; {size}</code> supports selectors like <code>nonteam</code>, <code>enemies</code>, <code>%red</code>, and <code>rad50</code>. <code>unhitbox</code> removes it.</p></div>
+        <div class='tile'><h3>Command automation</h3><p><code>loop</code>, <code>unloop</code>, <code>repeat</code>, <code>propertychanged</code>, and <code>unpropertychanged</code> can rerun commands or react to instance changes.</p></div>
+        <div class='tile'><h3>Custom aliases/buttons</h3><p><code>addalias</code>, <code>removealias</code>, <code>clearaliases</code>, <code>addbutton</code>, and <code>removebutton</code> let users make shortcuts and mobile buttons.</p></div>
+        <div class='tile'><h3>Command UI helpers</h3><p><code>cmdbar2</code> opens the HD Admin-style command bar. The docs still pull <code>commands.json</code> for searchable command cards.</p></div>
+        <div class='tile'><h3>Plugin Maker</h3><p><code>pluginmaker</code> / <code>makeplugin</code> opens the visual .na/.iy builder with actions, custom code, ServiceResolver services, preview and install support.</p></div>
+      </div>
+    </section>
+
+    <section class='section card pad' id='plugin-maker'>
+      <div class='card-head'>
+        <div>
+          <h2>Plugin Maker</h2>
+          <p>Build native <code>.na</code> or Infinite Yield-style <code>.iy</code> plugins inside Nameless Admin. The builder is aimed at users who do not want to write the entire plugin by hand, but it still exposes raw startup and command code when needed.</p>
+        </div>
+        <div class='tag'>Builder</div>
+      </div>
+
+      <div class='cmd-grid'>
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Open it</h3><span class='tag'>command</span></div>
+          <p>The command opens the resizable Plugin Maker window.</p>
+          <code class='usage'>pluginmaker</code>
+          <div class='chips'>
+            <span>makeplugin</span><span>pluginbuilder</span><span>plugmaker</span><span>pmaker</span>
+          </div>
+        </article>
+
+        <article class='cmd'>
+          <div class='cmd-top'><h3>Output format</h3><span class='tag'>.na / .iy</span></div>
+          <p>Switch the top-right format button between native NA and Infinite Yield-style output.</p>
+          <code class='usage'>.NA ⇄ .IY</code>
+          <div class='chips'>
+            <span>.na → Nameless-Admin/Plugins</span><span>.iy → Nameless-Admin/PluginsIY</span>
+          </div>
+        </article>
+      </div>
+
+      <div class='api-grid' style='margin-top:12px'>
+        <div class='tile'><h3>Multiple commands</h3><p>Add, duplicate, remove and select commands. Each command can have aliases, an argument hint, description, <code>Requires Args</code>, <code>Override Alias</code>, and an optional user button.</p></div>
+        <div class='tile'><h3>Visual actions</h3><p>Stack actions in order without writing the command body yourself. Actions can be moved up/down or removed.</p></div>
+        <div class='tile'><h3>Startup + command code</h3><p><b>Plugin Startup Code</b> runs when the generated plugin loads. <b>Command Code</b> runs inside the selected command after its visual actions.</p></div>
+        <div class='tile'><h3>Service picker</h3><p>Select only the Roblox services the plugin needs. The picker is searchable, supports Common / All / Clear presets and custom service names, and generated service locals resolve through NA's <code>ServiceResolver</code>.</p></div>
+        <div class='tile'><h3>Preview + compile check</h3><p>Preview the complete generated source or copy it before saving. Save operations compile-check the generated Lua/Luau without executing the generated plugin first.</p></div>
+        <div class='tile'><h3>Save + install</h3><p>Save to the executor workspace or write directly to the correct NA plugin folder and reload plugins. Existing filenames prompt for overwrite, copy, backup-and-replace, or cancel.</p></div>
+        <div class='tile'><h3>Edit existing plugins</h3><p>The <code>Edit</code> button lists installed <code>.na</code>/<code>.iy</code> files with search. Existing raw source can be edited, compile-checked, written back and reloaded.</p></div>
+        <div class='tile'><h3>Plugins shortcut</h3><p>The <code>Plugins</code> button opens NA's normal plugin manager so enabled state, reloads and file management stay in the main plugin system.</p></div>
+      </div>
+
+      <div class='code-box' style='margin-top:12px'>
+        <div class='copy-row'><b>Visual action types</b></div>
+        <pre><code>Notify
+Run NA Command
+Load URL / loadstring
+Wait
+Print
+Copy Text
+Run Command - Mobile Only
+Run Command - PC Only
+Notify - Mobile Only
+Notify - PC Only
+Add User Button
+Remove User Button
+Stop Command
+Custom Lua</code></pre>
+      </div>
+
+      <div class='api-grid' style='margin-top:12px'>
+        <div class='tile'>
+          <h3>Action placeholders</h3>
+          <p>Text/command actions can insert command arguments and player/session values without manual string concatenation.</p>
+          <code class='usage'>{1} · {2} · {args} · {user} · {display} · {placeid} · {jobid}</code>
+        </div>
+        <div class='tile'>
+          <h3>User buttons</h3>
+          <p>Commands can create a plugin user button and choose whether the button remembers typed arguments. Actions can also add or remove buttons at runtime.</p>
+        </div>
+      </div>
+
+      <div class='code-box' style='margin-top:12px'>
+        <div class='copy-row'><b>Load a script URL</b><button class='copy' data-copy='plugin-maker-url-code'>Copy</button></div>
+        <pre><code id='plugin-maker-url-code' class='luau'>loadstring(game:HttpGet(&quot;https://gitlab.com/username/repository/-/raw/main/script.lua&quot;))()</code></pre>
+      </div>
+
+      <div class='code-box' style='margin-top:12px'>
+        <div class='copy-row'><b>ServiceResolver-backed custom code</b><button class='copy' data-copy='plugin-maker-service-code'>Copy</button></div>
+        <pre><code id='plugin-maker-service-code' class='luau'>-- Select Players, Workspace and TweenService in the Services picker.
+-- Plugin Maker creates these locals through NA's ServiceResolver:
+print(LocalPlayer and LocalPlayer.Name)
+print(Workspace)
+print(TweenService)
+
+-- Lazy access is also available:
+local HttpService = Services.HttpService
+
+-- Native .na command code can access the resolver/context directly:
+local PlayersRaw = ctx.ServiceResolver.gs(&quot;Players&quot;)
+local PlayersResolved = ctx.ServiceResolver.cs(&quot;Players&quot;)
+local PlayersFromContext = ctx.Services.Players</code></pre>
+      </div>
+
+      <ul class='list' style='margin-top:12px'>
+        <li><b>Service selection:</b> the builder combines a large built-in service catalog with services found under the current DataModel and custom names you enter. A listed service can still resolve to <code>nil</code> when it is unavailable in the current client/context.</li>
+        <li><b>Generated locals:</b> only selected services become named locals such as <code>Players</code> or <code>TweenService</code>. Selecting <code>Players</code> also generates <code>LocalPlayer</code>.</li>
+        <li><b>Low-code does not mean locked down:</b> visual actions and raw startup/command code can be mixed in the same generated plugin.</li>
+        <li><b>IY output:</b> the builder emits an Infinite Yield-style command table and creates a small compatibility <code>ctx</code> for its generated/custom command code.</li>
+      </ul>
+    </section>
+
+    <section class='section card pad' id='plugins'>
+      <div class='card-head'>
+        <div>
+          <h2>Plugins</h2>
+          <p>Manual native .na plugin API reference. If you do not want to write the file from scratch, use the <a href='#plugin-maker'>Plugin Maker</a> above.</p>
+        </div>
+        <div class='tag'>Luau</div>
+      </div>
+      <div class='code-box'>
+        <div class='copy-row'><b>full-example.na</b><button class='copy' data-copy='plugin-code'>Copy</button></div>
+        <pre><code id='plugin-code' class='luau'>local plugin = Plugin.new(&quot;Example&quot;, &quot;Manual plugin example&quot;)
+
+plugin:cmd(&quot;hello&quot;, &quot;hi&quot;)
+    -- :args(text) shows the usage hint in command lists and autofill.
+    :args(&quot;&lt;name&gt;&quot;)
+    -- :info(text) is the command description.
+    :info(&quot;Say hi&quot;)
+    -- :requiresArgs() blocks empty command input.
+    :requiresArgs()
+    -- :userButton(...) creates a temporary plugin button when the plugin loads.
+    :userButton({ Label = &quot;Hello&quot;, SaveArgs = true })
+    -- :run(function(ctx, ...)) is the command code.
+    :run(function(ctx, name)
+        ctx:notify(&quot;Hello &quot; .. tostring(name), 3)
+    end)
+
+-- OverrideAliases is opt-in. Use it only when this plugin intentionally
+-- needs to take a base NA alias that already exists.
+-- Without it, the conflict is remapped to plugin:&lt;alias&gt;.
+-- Another plugin alias or a saved user alias is not replaced.
+-- The original base alias returns when the plugin is disabled, unloaded, or reloaded.
+--
+-- plugin:cmd(&quot;fly&quot;, &quot;customfly&quot;)
+--     :OverrideAliases()
+--     :args(&quot;[speed]&quot;)
+--     :info(&quot;Custom replacement for the base fly command&quot;)
+--     :run(function(ctx, speed)
+--         ctx:notify(&quot;Custom fly speed: &quot; .. tostring(speed or &quot;default&quot;), 3)
+--     end)
+
+plugin:cmd(&quot;fastfly&quot;)
+    :info(&quot;Starts fly at speed 50&quot;)
+    :run(function(ctx)
+        ctx:run(&quot;fly 50&quot;)
+    end)
+
+plugin:cmd(&quot;torandom&quot;)
+    :info(&quot;Teleports to a random player&quot;)
+    :run(function(ctx)
+        ctx:run(&quot;to&quot;, &quot;random&quot;)
+    end)
+
+plugin:cmd(&quot;clipagain&quot;)
+    :info(&quot;Runs noclip from a table command call&quot;)
+    :run(function(ctx)
+        ctx:run({&quot;noclip&quot;})
+    end)
+
+plugin:cmd(&quot;note&quot;)
+    :args(&quot;&lt;text&gt;&quot;)
+    :info(&quot;Shows a notification&quot;)
+    :requiresArgs()
+    :userButton({ Label = &quot;Note&quot;, SaveArgs = true })
+    :run(function(ctx, ...)
+        ctx:notify(table.concat({...}, &quot; &quot;), 3)
+    end)
+
+PluginUI.addUserButton(&quot;Noclip&quot;, &quot;noclip&quot;)
+PluginUI.addToggleButton(&quot;Clip&quot;, &quot;noclip&quot;, &quot;clip&quot;)
+PluginUI.addUserButton({ Label = &quot;Fly&quot;, Command = &quot;fly&quot;, SaveArgs = true })
+PluginUI.removeUserButton(&quot;Fly&quot;)
+
+plugin:cmd(&quot;panelon&quot;)
+    :info(&quot;Creates a mobile-only panel button&quot;)
+    :buttonOnRun({
+        Id = &quot;panel-toggle&quot;,
+        Label = &quot;Panel&quot;,
+        Command = &quot;panelon&quot;,
+        Command2 = &quot;paneloff&quot;,
+        MobileOnly = true
+    })
+    :run(function(ctx)
+        if ctx.IsOnMobile then
+            ctx:notify(&quot;Panel button ready&quot;, 2)
+        end
+    end)
+
+plugin:cmd(&quot;paneloff&quot;)
+    :info(&quot;Removes the panel button&quot;)
+    :removeButtonOnRun(&quot;panel-toggle&quot;)
+    :run(function(ctx)
+        ctx:notify(&quot;Panel button removed&quot;, 2)
+    end)
+
+plugin:cmd(&quot;makenotebutton&quot;)
+    :info(&quot;Creates the Note button when this command is run&quot;)
+    :run(function(ctx)
+        ctx:addUserButton({
+            Label = &quot;Note&quot;,
+            Command = &quot;note&quot;,
+            SaveArgs = true
+        })
+    end)
+
+-- Useful ctx values inside :run(...):
+-- ctx:notify(&quot;message&quot;, 3)
+-- ctx:run(&quot;fly 50&quot;)
+-- ctx:run(&quot;to&quot;, &quot;random&quot;)
+-- ctx:run({&quot;noclip&quot;})
+-- ctx:addUserButton({ Label = &quot;Fly&quot;, Command = &quot;fly&quot;, SaveArgs = true })
+-- ctx:removeUserButton(&quot;Fly&quot;)
+-- ctx.IsOnMobile / ctx.IsOnPC / ctx.IsMobile / ctx.IsPC
+-- IsOnMobile / IsOnPC / IsMobile / IsPC
+-- NA_GRAB_BODY
+-- getRoot(character), getChar(), getHum(character)
+-- ctx.Services.Players
+-- ctx.ServiceResolver.cs(&quot;Players&quot;) -- resolved/cloneref service
+-- ctx.ServiceResolver.gs(&quot;Players&quot;) -- raw service
+-- ctx.LocalPlayer
+-- ctx.UI
+-- ctx.File
+-- ctx.Path</code></pre>
+      </div>
+      <div class='api-grid' style='margin-top:12px'>
+        <div class='tile'><h3>Native folder</h3><p><code>Nameless-Admin/Plugins</code><br>.na plugins use <code>Plugin.new(...)</code>.</p></div>
+        <div class='tile'><h3>IY folder</h3><p><code>Nameless-Admin/PluginsIY</code><br>.iy plugins stay in the Infinite Yield style folder.</p></div>
+        <div class='tile'><h3>Buttons</h3><p>Plugins can create temporary user buttons, toggle buttons and command-run buttons.</p></div>
+        <div class='tile'><h3>Context</h3><p><code>ctx</code> gives helpers for notifications, command calls, user buttons, UI/file data, device flags, <code>LocalPlayer</code>, <code>Services</code> and <code>ServiceResolver</code>.</p></div>
+        <div class='tile'><h3>ServiceResolver</h3><p>Plugin service access is routed through NA's resolver. Use <code>ctx.Services.Name</code>, <code>ctx.ServiceResolver.cs(name)</code> for the resolved/cloneref service, or <code>ctx.ServiceResolver.gs(name)</code> for the raw service.</p></div>
+        <div class='tile'><h3>Plugin Maker</h3><p>Run <code>pluginmaker</code> for the built-in visual/low-code builder, service picker, source preview, installation and existing-plugin editor.</p></div>
+        <div class='tile'><h3>Native alias override</h3><p>Add <code>:OverrideAliases()</code> after <code>plugin:cmd(...)</code> to claim conflicting base NA aliases. Without it, conflicts are renamed to <code>plugin:&lt;alias&gt;</code>.</p></div>
+        <div class='tile'><h3>Table / IY override</h3><p>Table and Infinite Yield-style commands use <code>OverrideAliases = true</code>. Plugin-owned aliases and saved user aliases remain protected.</p></div>
+        <div class='tile'><h3>Automatic restoration</h3><p>Overridden base aliases are restored when the plugin is disabled, unloaded, removed, or reloaded.</p></div>
+      </div>
+
+      <div class='code-box' style='margin-top:12px'>
+        <div class='copy-row'><b>OverrideAliases forms</b><button class='copy' data-copy='override-alias-code'>Copy</button></div>
+        <pre><code id='override-alias-code' class='luau'>-- Native .na builder form
+plugin:cmd(&quot;fly&quot;, &quot;customfly&quot;)
+    :OverrideAliases()
+    :info(&quot;Custom replacement for the base fly command&quot;)
+    :run(function(ctx, speed)
+        ctx:notify(&quot;Custom fly speed: &quot; .. tostring(speed or &quot;default&quot;), 3)
+    end)
+
+-- Table / Infinite Yield-style command form
+return {
+    PluginName = &quot;Override Example&quot;,
+    Commands = {
+        fly = {
+            ListName = &quot;fly&quot;,
+            Aliases = {&quot;customfly&quot;},
+            OverrideAliases = true,
+            Description = &quot;Custom replacement for the base fly command&quot;,
+            Function = function(args, speaker)
+                print(&quot;Custom fly speed:&quot;, args[1] or &quot;default&quot;)
+            end
+        }
+    }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class='section card pad' id='commands'>
+      <div class='card-head'>
+        <div><h2>Commands</h2><p>The commands Nameless Admin has.</p></div>
+        <div class='tag'>Core</div>
+      </div>
+      <div class='searchbar'>
+        <input id='cmd-search' type='search' aria-label='Search Nameless Admin commands' autocomplete='off' placeholder='Search commands, aliases, usage...'>
+        <div class='count' id='cmd-count'>Loading...</div>
+      </div>
+      <div id='cmds' class='cmd-grid'></div>
+    </section>
+
+    <section class='section card pad' id='patched'>
+      <div class='card-head'>
+        <div><h2>Patched commands</h2><p>Command overrides and fixes Nameless Admin includes.</p></div>
+        <div class='tag'>Patched</div>
+      </div>
+      <div id='patched-list' class='cmd-grid'></div>
+    </section>
+
+    <div class='footer'>Nameless Admin Docs · made for quick lookup</div>
+  </main>
+
+  <script>
+    (function () {
+      const cmdURL = 'https://ltseverydayyou.github.io/Nameless-Admin/commands.json';
+      const invite = 'zzjYhtMGFD';
+      let allCards = [];
+
+      const localExtraCommands = [
+        { name: 'pluginmaker', aliases: ['pluginmaker', 'makeplugin', 'pluginbuilder', 'plugmaker', 'pmaker'], usage: 'pluginmaker (makeplugin, pluginbuilder, plugmaker, pmaker)', args: '', desc: 'Open the built-in no-code/low-code .na/.iy Plugin Maker.' },
+        { name: 'espall', aliases: ['espall', 'allesp', 'espallplayers'], usage: 'espall (allesp)', args: '', desc: 'ESP all players and clear team filtering.' },
+        { name: 'espenemies', aliases: ['espenemies', 'espenemy', 'espnonteam', 'espnonteams', 'espnoteam', 'espnoteams', 'enemyesp', 'enemiesesp', 'nonteamesp', 'noteamesp'], usage: 'espenemies (espnonteam, espnoteam)', args: '', desc: 'ESP players outside your team; no-team games fall back to all others.' },
+        { name: 'espallies', aliases: ['espallies', 'espally', 'espteammates', 'espteamates', 'allyesp', 'alliesesp', 'teammateesp'], usage: 'espallies (espteammates)', args: '', desc: 'ESP players on your current team.' },
+        { name: 'espteam', aliases: ['espteam', 'teamesp', 'espteamname', 'espbyteam', 'locateteam'], usage: 'espteam <team prefix>', args: '<team prefix>', desc: 'ESP players in a specific team; no args = current team/allies.' },
+        { name: 'chamsenemies', aliases: ['chamsenemies', 'chamsenemy', 'chamsnonteam', 'enemychams', 'nonteamchams'], usage: 'chamsenemies (chamsnonteam)', args: '', desc: 'Chams players outside your team.' },
+        { name: 'chamsallies', aliases: ['chamsallies', 'chamsally', 'chamsteammates', 'allychams', 'teammatechams'], usage: 'chamsallies (chamsteammates)', args: '', desc: 'Chams players on your current team.' },
+        { name: 'chamsteam', aliases: ['chamsteam', 'teamchams', 'chamsteamname', 'chamsbyteam'], usage: 'chamsteam <team prefix>', args: '<team prefix>', desc: 'Chams players in a specific team; no args = current team/allies.' },
+        { name: 'hitbox', aliases: ['hitbox', 'hbox'], usage: 'hitbox <player/selector> {size}', args: '<player/selector> {size}', desc: 'Expands hitbox for one player or a selector such as nonteam, enemies, %red, or rad50.' },
+        { name: 'unhitbox', aliases: ['unhitbox', 'unhbox'], usage: 'unhitbox <player/selector>', args: '<player/selector>', desc: 'Removes hitbox changes from one player or selected players.' },
+        { name: 'aura', aliases: ['aura'], usage: 'aura [distance]', args: '[distance]', desc: 'Continuously damages nearby players with equipped tool.' },
+        { name: 'npcaura', aliases: ['npcaura'], usage: 'npcaura [distance]', args: '[distance]', desc: 'Continuously damages nearby NPCs with equipped tool.' },
+        { name: 'folderesp', aliases: ['folderesp', 'fesp'], usage: 'folderesp {folderName}', args: '{folderName}', desc: 'Highlights folder contents.' },
+        { name: 'modelesp', aliases: ['modelesp', 'mesp'], usage: 'modelesp {modelName}', args: '{modelName}', desc: 'Highlights matching models.' },
+        { name: 'loop', aliases: ['loop'], usage: 'loop [delay] <command> [args]', args: '[delay] <command> [args]', desc: 'Directly starts a command loop without opening the loop popup.' },
+        { name: 'repeat', aliases: ['repeat'], usage: 'repeat [amount] [delay] <command> [args]', args: '[amount] [delay] <command> [args]', desc: 'Runs a command a repeated amount of times.' },
+        { name: 'propertychanged', aliases: ['propertychanged', 'changed', 'pchanged', 'propchanged'], usage: 'propertychanged <path> <property> <command> [args]', args: '<path> <property> <command> [args]', desc: 'Runs a command when an instance property changes.' }
+      ];
+
+      const mergeCommandDocs = (remote, extras) => {
+        const out = [];
+        const seen = new Set();
+        const mark = cmd => {
+          const names = [cmd && cmd.name, ...(Array.isArray(cmd && cmd.aliases) ? cmd.aliases : [])];
+          names.forEach(v => {
+            if (v != null && String(v).trim() !== '') seen.add(String(v).trim().toLowerCase());
+          });
+        };
+        (Array.isArray(remote) ? remote : []).forEach(cmd => { out.push(cmd); mark(cmd); });
+        extras.forEach(cmd => {
+          const names = [cmd.name, ...(Array.isArray(cmd.aliases) ? cmd.aliases : [])].map(v => String(v || '').trim().toLowerCase()).filter(Boolean);
+          if (!names.some(v => seen.has(v))) {
+            out.push(cmd);
+            mark(cmd);
+          }
+        });
+        return out;
+      };
+
+
+      const $ = id => document.getElementById(id);
+      const esc = v => String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/'/g, '&#39;')
+        .replace(/`/g, '&#96;');
+
+      const span = (cls, txt) => `<span class='${cls}'>${esc(txt)}</span>`;
+      const kw = new Set(['and','break','continue','do','else','elseif','end','false','for','function','if','in','local','nil','not','or','repeat','return','then','true','until','while']);
+      const built = new Set(['loadstring','tostring','tonumber','pairs','ipairs','next','table','string','math','task','game']);
+      const isA = c => /[A-Za-z_]/.test(c);
+      const isB = c => /[A-Za-z0-9_]/.test(c);
+      const isN = c => /[0-9]/.test(c);
+
+      const highlight = src => {
+        let out = '';
+        let i = 0;
+        while (i < src.length) {
+          const ch = src[i];
+          if (ch === '-' && src[i + 1] === '-') {
+            let j = i;
+            while (j < src.length && src[j] !== '\n') j++;
+            out += span('com', src.slice(i, j));
+            i = j;
+          } else if (ch === '\'' || ch.charCodeAt(0) === 34) {
+            const q = ch;
+            let j = i + 1;
+            while (j < src.length) {
+              if (src[j] === q && src[j - 1] !== '\\') { j++; break; }
+              j++;
+            }
+            out += span('str', src.slice(i, j));
+            i = j;
+          } else if (isA(ch)) {
+            let j = i + 1;
+            while (j < src.length && isB(src[j])) j++;
+            const word = src.slice(i, j);
+            let k = i - 1;
+            while (k >= 0 && /\s/.test(src[k])) k--;
+            const prev = src[k];
+            const cls = kw.has(word) ? 'kw' : (prev === ':' || prev === '.') ? 'method' : built.has(word) ? 'fn' : 'var';
+            out += span(cls, word);
+            i = j;
+          } else if (isN(ch)) {
+            let j = i + 1;
+            while (j < src.length && /[0-9.]/.test(src[j])) j++;
+            out += span('num', src.slice(i, j));
+            i = j;
+          } else if ('(){}[],:.=+-*/#<>'.includes(ch)) {
+            out += span('pun', ch);
+            i++;
+          } else {
+            out += esc(ch);
+            i++;
+          }
+        }
+        return out;
+      };
+
+      document.querySelectorAll('code.luau').forEach(code => {
+        code.innerHTML = highlight(code.textContent);
+      });
+
+      const copyText = async text => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-9999px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (!copied) throw new Error('Clipboard unavailable');
+      };
+
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const target = $(btn.dataset.copy);
+          const text = target ? target.textContent.trim() : '';
+          const old = btn.textContent;
+          if (!text) return;
+
+          try {
+            await copyText(text);
+            btn.textContent = 'Copied';
+            btn.dataset.copied = 'true';
+          } catch (e) {
+            btn.textContent = 'Failed';
+          }
+
+          setTimeout(() => {
+            btn.textContent = old;
+            delete btn.dataset.copied;
+          }, 1200);
+        });
+      });
+
+      const makeCommand = cmd => {
+        const aliases = Array.isArray(cmd.aliases) ? cmd.aliases.filter(Boolean) : [];
+        const name = cmd.name || aliases[0] || 'command';
+        const usage = cmd.usage || (cmd.args ? name + ' ' + cmd.args : name);
+        const desc = cmd.desc || cmd.description || 'No description.';
+        const card = document.createElement('article');
+        card.className = 'cmd';
+        card.dataset.search = [name, usage, desc, ...aliases].join(' ').toLowerCase();
+        const chips = aliases.slice(0, 8).map(v => `<span>${esc(v)}</span>`).join('');
+        const more = aliases.length > 8 ? `<span>+${aliases.length - 8}</span>` : '';
+
+        card.innerHTML = `
+          <div class='cmd-top'>
+            <h3>${esc(name)}</h3>
+            <span class='tag'>cmd</span>
+          </div>
+          <p>${esc(desc)}</p>
+          <code class='usage'>${esc(usage)}</code>
+          <div class='chips'>${chips}${more}</div>
+        `;
+        return card;
+      };
+
+      const renderCommands = (items, target, emptyText) => {
+        const box = $(target);
+        box.innerHTML = '';
+        if (!items.length) {
+          box.innerHTML = `<div class='empty'>${esc(emptyText)}</div>`;
+          return [];
+        }
+        const frag = document.createDocumentFragment();
+        const cards = items.map(makeCommand);
+        cards.forEach(card => frag.appendChild(card));
+        box.appendChild(frag);
+        return cards;
+      };
+
+      const uniqueCommandCount = (...groups) => {
+        const names = new Set();
+        groups.forEach(items => {
+          items.forEach(cmd => {
+            const aliases = Array.isArray(cmd.aliases) ? cmd.aliases : [];
+            const name = String(cmd.name || aliases[0] || '').trim().toLowerCase();
+            if (name) names.add(name);
+          });
+        });
+        return names.size;
+      };
+
+      const applySearch = () => {
+        const q = ($('cmd-search').value || '').trim().toLowerCase();
+        let visible = 0;
+        allCards.forEach(card => {
+          const ok = !q || card.dataset.search.includes(q);
+          card.hidden = !ok;
+          if (ok) visible++;
+        });
+        $('cmd-count').textContent = `${visible} shown`;
+      };
+
+      $('cmd-search').addEventListener('input', applySearch);
+
+      const loadCommands = async () => {
+        const count = $('cmd-count');
+        try {
+          const res = await fetch(cmdURL, { cache: 'no-store' });
+          if (!res.ok) throw new Error('Command request failed');
+          const data = await res.json();
+          const commands = mergeCommandDocs((Array.isArray(data.commands) ? data.commands : []), localExtraCommands);
+          const patched = Array.isArray(data.patched_commands) ? data.patched_commands : [];
+          allCards = renderCommands(commands, 'cmds', 'No commands found.');
+          renderCommands(patched, 'patched-list', 'No patched commands listed.');
+          $('stat-cmds').textContent = String(uniqueCommandCount(commands, patched));
+          applySearch();
+        } catch (e) {
+          allCards = renderCommands(localExtraCommands, 'cmds', 'Commands unavailable.');
+          $('stat-cmds').textContent = '—';
+          $('patched-list').innerHTML = `<div class='empty'>Patched commands unavailable while offline.</div>`;
+          applySearch();
+        }
+      };
+
+      const loadDiscord = async () => {
+        try {
+          const url = `https://discord.com/api/v9/invites/${encodeURIComponent(invite)}?with_counts=true&with_expiration=true`;
+          const res = await fetch(url, { mode: 'cors' });
+          if (!res.ok) return;
+          const data = await res.json();
+          const guild = data.guild || null;
+          if (guild && guild.name) $('dc-name').textContent = guild.name;
+          if (typeof data.approximate_member_count === 'number') $('dc-members').textContent = `${data.approximate_member_count.toLocaleString()} members`;
+          if (typeof data.approximate_presence_count === 'number') $('dc-online').textContent = `· ${data.approximate_presence_count.toLocaleString()} online`;
+          if (guild && guild.id && guild.icon) $('dc-icon').src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`;
+        } catch (e) {}
+      };
+
+      loadCommands();
+      loadDiscord();
+    })();
+  </script>
+  <script>
+(() => {
+  const root = document.documentElement;
+  const body = document.body;
+  const logo = document.querySelector('.brand-icon img');
+  if (logo) {
+    const fallback = () => logo.parentElement.classList.add('is-fallback');
+    logo.addEventListener('error', fallback);
+    if (logo.complete && !logo.naturalWidth) fallback();
+  }
+  const bar = document.querySelector('.topbar');
+  const nav = document.getElementById('page-nav');
+  const menu = document.querySelector('.menu-btn');
+  const search = document.getElementById('cmd-search');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 1100px)');
+
+  const closeMenu = (focus = false) => {
+    nav.classList.remove('is-open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Open navigation');
+    if (focus) menu.focus();
+  };
+  menu.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && !bar.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (nav.classList.contains('is-open')) { closeMenu(true); return; }
+      if (document.activeElement === search) {
+        search.value = '';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        search.blur();
+      }
+    }
+    const active = document.activeElement;
+    const typing = active && (['INPUT','TEXTAREA','SELECT'].includes(active.tagName) || active.isContentEditable);
+    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    }
+  });
+  mobile.addEventListener('change', () => closeMenu());
+
+  const progress = document.createElement('div');
+  progress.className = 'na-scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  body.appendChild(progress);
+  const top = document.createElement('button');
+  top.type = 'button';
+  top.className = 'na-back-top';
+  top.textContent = '↑';
+  top.title = 'Back to top';
+  top.setAttribute('aria-label', 'Back to top');
+  body.appendChild(top);
+  top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }));
+
+  const links = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(item => item.target);
+  const syncScroll = () => {
+    const max = Math.max(1, root.scrollHeight - window.innerHeight);
+    progress.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+    body.classList.toggle('na-show-top', window.scrollY > 540);
+    const marker = window.scrollY + (mobile.matches ? 92 : 130);
+    let selected = links[0];
+    for (const link of links) if (link.target.offsetTop <= marker) selected = link;
+    for (const item of links) {
+      const active = item === selected;
+      item.link.classList.toggle('is-active', active);
+      if (active) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
+    }
+  };
+  let frame = 0;
+  const scheduleScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; syncScroll(); });
+  };
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('resize', scheduleScroll, { passive: true });
+  window.addEventListener('load', scheduleScroll, { once: true });
+  syncScroll();
+
+  const toast = document.createElement('div');
+  toast.className = 'na-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  body.appendChild(toast);
+  let toastTimer = 0;
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button.copy');
+    if (!button) return;
+    window.setTimeout(() => {
+      toast.textContent = button.dataset.copied === 'true' ? 'Copied to clipboard' : 'Unable to copy';
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+    }, 30);
+  });
+})();
+  </script>
+</body>
+</html>
