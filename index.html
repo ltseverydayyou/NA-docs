@@ -345,7 +345,7 @@ pre code { display: block; width: max-content; min-width: 100%; padding: 16px; c
         <div class='loader-grid'>
           <div class='tile code-box'>
             <div class='copy-row'><b>Main · resilient</b><button class='copy' data-copy='main-code'>Copy</button></div>
-            <pre><code id='main-code' class='luau'>local url = &quot;https://ltseverydayyou.gitlab.io/Nameless-Admin/Source.lua&quot;
+            <pre><code id='main-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/Source.lua&quot;
 local cache = &quot;NA-split-gitlab/Source.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
@@ -370,7 +370,7 @@ chunk()</code></pre>
           </div>
           <div class='tile code-box'>
             <div class='copy-row'><b>Testing · resilient</b><button class='copy' data-copy='test-code'>Copy</button></div>
-            <pre><code id='test-code' class='luau'>local url = &quot;https://ltseverydayyou.gitlab.io/Nameless-Admin/NA%20testing.lua&quot;
+            <pre><code id='test-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/NA%20testing.lua&quot;
 local cache = &quot;NA-split-gitlab/NA testing.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
@@ -779,7 +779,7 @@ Custom Lua</code></pre>
 
       <div class='code-box' style='margin-top:12px'>
         <div class='copy-row'><b>Load a script URL</b><button class='copy' data-copy='plugin-maker-url-code'>Copy</button></div>
-        <pre><code id='plugin-maker-url-code' class='luau'>loadstring(game:HttpGet(&quot;https://gitlab.com/username/repository/-/raw/main/script.lua&quot;))()</code></pre>
+        <pre><code id='plugin-maker-url-code' class='luau'>loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/username/repository/main/script.lua&quot;))()</code></pre>
       </div>
 
       <div class='code-box' style='margin-top:12px'>
@@ -995,7 +995,7 @@ return {
 
   <script>
     (function () {
-      const cmdURL = 'https://ltseverydayyou.gitlab.io/Nameless-Admin/commands.json';
+      const cmdURL = 'https://ltseverydayyou.github.io/Nameless-Admin/commands.json';
       const invite = 'zzjYhtMGFD';
       let allCards = [];
 
