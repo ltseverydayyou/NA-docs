@@ -346,14 +346,14 @@ pre code { display: block; width: max-content; min-width: 100%; padding: 16px; c
           <div class='tile code-box'>
             <div class='copy-row'><b>Main · resilient</b><button class='copy' data-copy='main-code'>Copy</button></div>
             <pre><code id='main-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/Source.lua&quot;
-local cache = &quot;NA-split-gitlab/Source.lua&quot;
+local cache = &quot;NA-split-github/Source.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
 
 if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
     chunk, compileError = loadstring(source)
     if chunk and type(writefile) == &quot;function&quot; then
-        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-github&quot;) end
         pcall(writefile, cache, source)
     end
 end
@@ -371,14 +371,14 @@ chunk()</code></pre>
           <div class='tile code-box'>
             <div class='copy-row'><b>Testing · resilient</b><button class='copy' data-copy='test-code'>Copy</button></div>
             <pre><code id='test-code' class='luau'>local url = &quot;https://ltseverydayyou.github.io/Nameless-Admin/NA%20testing.lua&quot;
-local cache = &quot;NA-split-gitlab/NA testing.lua&quot;
+local cache = &quot;NA-split-github/NA testing.lua&quot;
 local ok, source = pcall(game.HttpGet, game, url)
 local chunk, compileError
 
 if ok and type(source) == &quot;string&quot; and source ~= &quot;&quot; then
     chunk, compileError = loadstring(source)
     if chunk and type(writefile) == &quot;function&quot; then
-        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-gitlab&quot;) end
+        if type(makefolder) == &quot;function&quot; then pcall(makefolder, &quot;NA-split-github&quot;) end
         pcall(writefile, cache, source)
     end
 end
@@ -430,7 +430,7 @@ chunk()</code></pre>
         </div>
         <div class='tile'>
           <h3>Chunk manifest</h3>
-          <p><code>NA-split-gitlab/common/manifest.lua</code> carries the runtime build <code>version</code> and chunk <code>count</code>. On startup NA fetches the small remote manifest and compares it with the complete local cache.</p>
+          <p><code>NA-split-github/common/manifest.lua</code> carries the runtime build <code>version</code> and chunk <code>count</code>. On startup NA fetches the small remote manifest and compares it with the complete local cache.</p>
         </div>
         <div class='tile'>
           <h3>Chunk cache</h3>
@@ -438,7 +438,7 @@ chunk()</code></pre>
         </div>
         <div class='tile'>
           <h3>Loader cache</h3>
-          <p>The active bootstrap is cached too: <code>NA-split-gitlab/Source.lua</code> or <code>NA-split-gitlab/NA testing.lua</code>. The manifest exposes a separate <code>loader_version</code>, so loader updates do not require pointless redownloads on every run.</p>
+          <p>The active bootstrap is cached too: <code>NA-split-github/Source.lua</code> or <code>NA-split-github/NA testing.lua</code>. The manifest exposes a separate <code>loader_version</code>, so loader updates do not require pointless redownloads on every run.</p>
         </div>
         <div class='tile'>
           <h3>Offline fallback</h3>
@@ -455,7 +455,7 @@ chunk()</code></pre>
         <div class='tag'>Files</div>
       </div>
       <div class='tile code-box'>
-        <pre><code>NA-split-gitlab/
+        <pre><code>NA-split-github/
 ├── Source.lua
 ├── .Source_lua.version
 ├── NA testing.lua
@@ -476,7 +476,7 @@ chunk()</code></pre>
 
       <div class='tile' style='margin-top:12px'>
         <h3>Recognized chunk-cache roots</h3>
-        <p><code>NA-split-gitlab/common/</code>, <code>Nameless-Admin/NA-split-gitlab/common/</code>, and <code>Nameless Admin/NA-split-gitlab/common/</code>. The matching loader cache is stored one directory above <code>common/</code> for the selected root.</p>
+        <p><code>NA-split-github/common/</code>, <code>Nameless-Admin/NA-split-github/common/</code>, and <code>Nameless Admin/NA-split-github/common/</code>. The matching loader cache is stored one directory above <code>common/</code> for the selected root.</p>
       </div>
     </section>
 
